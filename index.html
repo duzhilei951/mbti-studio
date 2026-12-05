@@ -2031,17 +2031,37 @@ async function storageDel(key) {
 }
 
 async function copyTextCompat(text) {
-  if (isCherry && window.cherry.clipboard && window.cherry.clipboard.writeText) {
+  if (isCherry && window.cherry.clipboard) {
     try {
-      await window.cherry.clipboard.writeText(text);
-      return true;
+      if (window.cherry.clipboard.writeText) {
+        await window.cherry.clipboard.writeText(text);
+        return true;
+      }
+      if (window.cherry.clipboard.write) {
+        await window.cherry.clipboard.write(text);
+        return true;
+      }
     } catch (_) {}
   }
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    await navigator.clipboard.writeText(text);
-    return true;
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {}
   }
-  return false;
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (_) {
+    return false;
+  }
 }
 
 // 自愈式松散 JSON 解析器（防御大模型返回 Markdown 围栏或多余逗号）
@@ -2073,25 +2093,8 @@ async function loadPrefs() {
     if (prefs.scale) document.documentElement.setAttribute("data-scale", prefs.scale);
     if (typeof prefs.autoAdvance === "boolean") state.autoAdvance = prefs.autoAdvance;
   }
-  if (isCherry && window.cherry.theme) {
-    try {
-      if (window.cherry.theme.get) {
-        const hostTheme = await window.cherry.theme.get();
-        if (!prefs?.theme && (hostTheme === "dark" || hostTheme === "light")) {
-          document.documentElement.setAttribute("data-theme", hostTheme);
-        }
-      }
-      if (window.cherry.theme.onChanged) {
-        window.cherry.theme.onChanged((t) => {
-          if (t === "dark" || t === "light") {
-            document.documentElement.setAttribute("data-theme", t);
-            syncTweakLabels();
-          }
-        });
-      }
-    } catch (e) {
-      console.warn("cherry.theme init warning:", e);
-    }
+  if (!prefs?.theme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    document.documentElement.setAttribute("data-theme", "dark");
   }
   syncTweakLabels();
 }
@@ -3062,6 +3065,7 @@ document.addEventListener("keydown", (e) => {
 let aiRunToken = 0;
 let aiIsBusy = false;
 let aiTimerHandle = null;
+let activeAiCallId = null;
 
 function escapeHtml(str) {
   return String(str || "")
@@ -3240,17 +3244,22 @@ function setAiPipeline(active, stageIndex) {
 async function callCherryAI(messages, callId, onChunk, token) {
   if (isCherry && window.cherry.ai && window.cherry.ai.chat) {
     if (window.cherry.ai.getCapabilities) {
-      const caps = await window.cherry.ai.getCapabilities({ model: "default" });
-      if (caps && caps.available === false) {
-        throw new Error("Cherry Studio 当前未配置可用的默认大模型，请先在设置中配置。");
+      try {
+        const caps = await window.cherry.ai.getCapabilities({ model: "default" });
+        if (caps && caps.available === false) {
+          throw new Error("Cherry Studio 当前未配置可用的默认大模型，请先在设置中配置。");
+        }
+      } catch (capErr) {
+        if (capErr && capErr.message && capErr.message.includes("未配置")) throw capErr;
       }
     }
     let acc = "";
-    // 严格遵守 Cherry Studio 双参数规范：(payload, callbacks)
+    activeAiCallId = `${callId}-${token}`;
+    // 严格遵守 Cherry Studio 双参数规范：(payload, callbacks)，不强传 temperature 兼容推理模型
     const ret = await window.cherry.ai.chat(
-      { model: "default", messages: messages, temperature: 0.7 },
+      { model: "default", messages: messages },
       {
-        callId: callId,
+        callId: activeAiCallId,
         onChunk: (chunk) => {
           if (token !== aiRunToken) return;
           const delta = typeof chunk === "string"
@@ -3435,10 +3444,9 @@ document.getElementById("cancelAiBtn").addEventListener("click", () => {
   aiRunToken += 1;
   aiIsBusy = false;
   setAiPipeline(false, 0);
-  if (isCherry && window.cherry.ai && window.cherry.ai.cancel) {
+  if (isCherry && window.cherry.ai && window.cherry.ai.cancel && activeAiCallId) {
     try {
-      window.cherry.ai.cancel("mbti-review");
-      window.cherry.ai.cancel("mbti-struct");
+      window.cherry.ai.cancel(activeAiCallId);
     } catch (_) {}
   }
   showToast("已中止 AI 推演");

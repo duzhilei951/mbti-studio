@@ -4,7 +4,7 @@
     "zh": "MBTI·研析室 - 科学双轨测评",
     "en": "MBTI Studio - Psychometric Test"
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": {
     "zh": "融合七级连续量表与标准93题双轨MBTI测评，支持临界边界提示、8维认知功能估算与AI多轮对话复核解读。",
     "en": "Dual-track MBTI assessment (40-item 7-point Likert & 93-item standard) with reliability checks, cognitive stack, and AI review chat."
@@ -28,13 +28,13 @@
     "url": "https://duzhilei951.github.io/mbti-studio/manifest.json"
   },
   "package": {
-    "url": "https://duzhilei951.github.io/mbti-studio/releases/1.0.1/mbti-studio.miniapp",
+    "url": "https://duzhilei951.github.io/mbti-studio/releases/1.0.2/mbti-studio.miniapp",
     "iconUrl": "https://duzhilei951.github.io/mbti-studio/icon.png",
-    "sha256": "5d8c20a59cc31492721952988b86e7dfd38560344c289ffe4c6c8bd323dbb70c",
-    "size": 61995
+    "sha256": "2c797889dfd1be2a1e5f93d420ad8f27963a1728ce5d67d7c42eb26ed06b1e16",
+    "size": 62192
   },
   "releaseNotes": {
-    "zh": "v1.0.1: 移除 Cherry Studio 客户端不识别的 theme.* 权限声明，确保远程 URL 装载校验一次通过。",
-    "en": "v1.0.1: Removed unsupported theme.* permission entry so Cherry Studio remote manifest validation passes cleanly."
+    "zh": "v1.0.2: 全面对齐 Cherry Studio 实机运行时规范（兼容推理模型参数、剪贴板多方法兜底、唯一 callId 取消与主题自适应）。",
+    "en": "v1.0.2: Full alignment with Cherry Studio runtime (reasoning-model safe AI payload, clipboard fallbacks, unique callId cancel, CSS theme sync)."
   }
 }
