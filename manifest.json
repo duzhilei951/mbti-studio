@@ -1,0 +1,41 @@
+{
+  "id": "com.zhilei.mbti-studio",
+  "name": {
+    "zh": "MBTI·研析室 - 科学双轨测评",
+    "en": "MBTI Studio - Psychometric Test"
+  },
+  "version": "1.0.0",
+  "description": {
+    "zh": "融合七级连续量表与标准93题双轨MBTI测评，支持临界边界提示、8维认知功能估算与AI多轮对话复核解读。",
+    "en": "Dual-track MBTI assessment (40-item 7-point Likert & 93-item standard) with reliability checks, cognitive stack, and AI review chat."
+  },
+  "author": {
+    "name": "duzhilei951",
+    "url": "https://github.com/duzhilei951"
+  },
+  "homepage": "https://github.com/duzhilei951/mbti-studio",
+  "entry": "index.html",
+  "icon": {
+    "path": "icon.png",
+    "sha256": "36582a916d18c95636fe1cefdef93e8f356c48876b0983462e769038dd857a3f"
+  },
+  "permissions": [
+    "ai.chat",
+    "storage.*",
+    "clipboard.write",
+    "theme.*"
+  ],
+  "update": {
+    "url": "https://duzhilei951.github.io/mbti-studio/manifest.json"
+  },
+  "package": {
+    "url": "https://duzhilei951.github.io/mbti-studio/releases/1.0.0/mbti-studio.miniapp",
+    "iconUrl": "https://duzhilei951.github.io/mbti-studio/icon.png",
+    "sha256": "f964dcd6169b1e376442ad700c6193ca366672240ab22507688f86cdcc1d5e5e",
+    "size": 61979
+  },
+  "releaseNotes": {
+    "zh": "v1.0.0: 首发上线！支持40题七级量表/93题标准版双轨测评、作答信度自检、PNG档案卡导出与AI对话复核解读。",
+    "en": "v1.0.0: Initial release featuring 40-item Likert & 93-item standard MBTI modes, reliability check, PNG card export, and AI review chat."
+  }
+}
