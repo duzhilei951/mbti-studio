@@ -4,7 +4,7 @@
     "zh": "MBTI·研析室 - 科学双轨测评",
     "en": "MBTI Studio - Psychometric Test"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": {
     "zh": "融合七级连续量表与标准93题双轨MBTI测评，支持临界边界提示、8维认知功能估算与AI多轮对话复核解读。",
     "en": "Dual-track MBTI assessment (40-item 7-point Likert & 93-item standard) with reliability checks, cognitive stack, and AI review chat."
@@ -22,20 +22,19 @@
   "permissions": [
     "ai.chat",
     "storage.*",
-    "clipboard.write",
-    "theme.*"
+    "clipboard.write"
   ],
   "update": {
     "url": "https://duzhilei951.github.io/mbti-studio/manifest.json"
   },
   "package": {
-    "url": "https://duzhilei951.github.io/mbti-studio/releases/1.0.0/mbti-studio.miniapp",
+    "url": "https://duzhilei951.github.io/mbti-studio/releases/1.0.1/mbti-studio.miniapp",
     "iconUrl": "https://duzhilei951.github.io/mbti-studio/icon.png",
-    "sha256": "f964dcd6169b1e376442ad700c6193ca366672240ab22507688f86cdcc1d5e5e",
-    "size": 61979
+    "sha256": "5d8c20a59cc31492721952988b86e7dfd38560344c289ffe4c6c8bd323dbb70c",
+    "size": 61995
   },
   "releaseNotes": {
-    "zh": "v1.0.0: 首发上线！支持40题七级量表/93题标准版双轨测评、作答信度自检、PNG档案卡导出与AI对话复核解读。",
-    "en": "v1.0.0: Initial release featuring 40-item Likert & 93-item standard MBTI modes, reliability check, PNG card export, and AI review chat."
+    "zh": "v1.0.1: 移除 Cherry Studio 客户端不识别的 theme.* 权限声明，确保远程 URL 装载校验一次通过。",
+    "en": "v1.0.1: Removed unsupported theme.* permission entry so Cherry Studio remote manifest validation passes cleanly."
   }
 }
